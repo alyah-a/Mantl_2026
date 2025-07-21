@@ -1,0 +1,183 @@
+function checkDPAvailability(){ 
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Test-Availability");
+  const dpCalendars = {
+    "Alexandre Nour": "c_nq9mr26882ut9113id8i52jtq8@group.calendar.google.com",
+    "Nik Pilecki": "c_41ac0e2f7ee3fdbb68191216a32f86e11ec2c18277d156abd2c33d6815d37dcc@group.calendar.google.com",
+    "Alice Stephens": "c_b3e7c81113cd02a371d8a672d5653b32a877b1cfb32f81b99286ea910cdb2f93@group.calendar.google.com",
+    "Antoine Ryan": "c_0817788ec410a2599958b179f85357dcb506bafb912814a2e56b9013f535e56a@group.calendar.google.com",
+    "Bobby Shore":"c_tu199e7ujhou5qvjl273icgp2c@group.calendar.google.com",
+    "Brandon Kelly":"c_mncoffof2u2odabj16dtvgqhao@group.calendar.google.com",
+    "Bryn McCashin":"c_23ecfr0gh9jvlhfo1p90vph3ko@group.calendar.google.com",
+    "Catherine Lutes": "c_d4d5f84512bc64ef053edd81dbe6cb0764a96645b70a9395b22f56abab16a6f3@group.calendar.google.com",
+    "Chris Lew": "c_dhp98bju7euq6jii0ikenn1aio@group.calendar.google.com",
+    "Chris Mably":"mantlreps.tv_pvfk1hpfri1balbue6r6s9iqq4@group.calendar.google.com",
+    "Chris Soos":"c_766jd871umqh44pr56nl2j86ac@group.calendar.google.com",
+    "Cole Graham":"c_860871d522681d9582b248eb114eaba1b8b0124b4de6992e2b7c42e69e10f4d9@group.calendar.google.com",
+    "Daniel Grant":"c_acdcccfec7723c4e6012c70099e282126c73253b850069baabff16a2ad0c7714@group.calendar.google.com",
+    "Daria Savic": "c_hc8qdaiqcqopldscskr42qdfic@group.calendar.google.com",
+    "David Dennis":"c_d441a6d86ef607d42f7ee5126f64fb379f81880c55d87ef51d1f62969b312f60@group.calendar.google.com",
+    "Diego Guijaro Alvarez":"c_1ac1d3533ad76158b3fa02df540b2605d289994d9072c7072b0653dd2265856e@group.calendar.google.com",
+    "Evan Ciniello": "mantlreps.tv_9cmgbpd1bc0hqssij74v45ml74@group.calendar.google.com",
+    "Farhad Ghaderi":"mantlreps.tv_li6ho98g6rk4lqf2go8nc2q8e8@group.calendar.google.com",
+    "Gabriela Osio Vanden":"c_v96nhsias2k3udub65327om6uo@group.calendar.google.com",
+    "Hope Little": "c_8555138fbcd360d49055f544996cd6eb8fa8adcb4aa9ce9315d72a3a55b2816e@group.calendar.google.com",
+    "Ian Macmillan":"c_pil6aggfsg8fnbe4icfqqaonts@group.calendar.google.com",
+    "James Arthur":"c_0d4b6dfdb6db8326efd1d73ecb564585aca8ea7cc4b34e439ba04e2f87759dcc@group.calendar.google.com",
+    "Jeremy Cox":"c_32ff7d8dd10d938d26ea560e011fec72c81eecdb0864ae2849a2be5a6a4a110f@group.calendar.google.com",
+    "John Ker":"mantlreps.tv_9tfkhlokh448c29spt8u0ttlco@group.calendar.google.com",
+    "John Staav":"mantlreps.tv_qstg4s3a004jd3vibk6qidknho@group.calendar.google.com",
+    "Juliette Lossky":"c_7mt0gr9p7946j2ualug2qghpao@group.calendar.google.com",
+    "Kaayla Whachell":"c_ks97r6kqbrd0se7l0shttukucs@group.calendar.google.com",
+    "Karim Hussain":"mantlreps.tv_k9959tdnc8hjelvg076lrluq5c@group.calendar.google.com",
+    "Kiel Milligan":"mantlreps.tv_d76upngbrlllk1cvtj2p67dcao@group.calendar.google.com",
+    "Kris Bonnell":"mantlreps.tv_2272cdejt2m7j6tnt54eqlfgu0@group.calendar.google.com",
+    "Lachlan Brown":"c_i51799nrfdqedos7fl2vtauqlk@group.calendar.google.com",
+    "Lester Millado":"c_r4cprotoiputfs4t3jh7arveu8@group.calendar.google.com",
+    "Mat Barkley":"c_5a237a14bac6820600df74bfca9fbd1b5d10df5bee25f5d70c31495e20ebb186@group.calendar.google.com",
+    "Matthew J Lloyd":"c_0dubbabponb9i4k1gkblu21698@group.calendar.google.com",
+    "Maya Bankovic":"mantlreps.tv_uovt1tvpqv47nie3fnmqn230ic@group.calendar.google.com",
+    "Michael Leach":"c_af5a9016100501fdff0019926b19b85b394d7f129b8de88c53f0d55caa872c26@group.calendar.google.com",
+    "Misha Petrenko":"mantlreps.tv_a68up1717n2kr2452cjjjqip4s@group.calendar.google.com",
+    "Peter Hadfield":"mantlreps.tv_r1ash0kmpsp83gdl4kdvrfo0f8@group.calendar.google.com",
+    "Peter Simonite":"mantlreps.tv_p8s60llosp16q5nrnn5ebht34g@group.calendar.google.com",
+    "Rico Moran":"c_0msdbl7vpske2g82jaonqgefr0@group.calendar.google.com",
+    "Roger Fires":"c_35e3a1324927e792f799adfb60d7a7f0e4941e9f828af2cb04f3928132acffc9@group.calendar.google.com",
+    "Shady Hana":"c_knt0k10suod9l9nicv4ve5i10c@group.calendar.google.com",
+    "Simran Dewan":"c_abc83ff1a1f27f3df78423c2e6f801e7d6c55cedfc2780887f6b286e47fb9e09@group.calendar.google.com",
+    "Stuart Campbell":"stuartcampbell.dp@gmail.com",
+    "Stuart J Cameron":"mantlreps.tv_eoisjh4j0o2r29faa65ed7scdg@group.calendar.google.com",
+    "Vanesa Millado":"c_idlt06unetojhll9e5ttu2hgv4@group.calendar.google.com",
+    "Viktor Cahoj":"mantlreps.tv_8qtvqhg5omppfht3the8cv97ps@group.calendar.google.com"
+
+    // Add others as needed
+};
+
+const lastRow = sheet.getLastRow();
+
+
+for (let i = 2; i <= lastRow; i++) {
+
+const startDate = sheet.getRange(i, 1).getValue();
+
+const endDate = sheet.getRange(i, 2).getValue();
+
+
+if (!(startDate instanceof Date) || !(endDate instanceof Date)) {
+
+sheet.getRange(i, 4).setValue("Invalid date range");
+
+continue;
+
+}
+
+
+const dateList = [];
+
+for (let d = new Date(startDate); d <= endDate; d.setDate(d.getDate() + 1)) {
+
+dateList.push(new Date(d));
+
+}
+
+
+const available = [];
+
+const potentialHolds = [];
+
+const softHolds = [];
+
+const firmBookings = [];
+
+const otherBookings = [];
+
+
+for (let dp in dpCalendars) {
+
+const calendar = CalendarApp.getCalendarById(dpCalendars[dp]);
+
+let status = [];
+
+
+for (let d = 0; d < dateList.length; d++) {
+
+const events = calendar.getEventsForDay(dateList[d]);
+
+
+if (events.length === 0) {
+
+status.push("free");
+
+} else {
+
+let dayStatus = "other"; // default
+
+
+for (let e = 0; e < events.length; e++) {
+
+const title = events[e].getTitle().toUpperCase();
+
+if (title.startsWith("FIRM") || title.startsWith("CONFIRMED")) {
+
+dayStatus = "firm";
+
+break;
+
+} else if (title.startsWith("2H") || title.startsWith("3H") || title.startsWith("HOLD")) {
+
+if (dayStatus !== "firm") dayStatus = "hold";
+
+} else if (title.startsWith("POTENTIAL") || title.startsWith("POT")) {
+
+if (dayStatus !== "firm" && dayStatus !== "hold") dayStatus = "potential";
+
+}
+
+}
+
+
+status.push(dayStatus);
+
+}
+
+}
+
+
+if (status.every(s => s === "free")) {
+
+available.push(dp);
+
+} else if (status.includes("firm")) {
+
+firmBookings.push(dp);
+
+} else if (status.includes("hold")) {
+
+softHolds.push(dp);
+
+} else if (status.includes("potential")) {
+
+potentialHolds.push(dp);
+
+} else {
+
+otherBookings.push(dp);
+
+}
+
+}
+
+// ✅ Safely use `i` here inside its loop
+
+sheet.getRange(i, 4).setValue(available.join("\n") || "None");
+
+sheet.getRange(i, 5).setValue(potentialHolds.join("\n") || "None");
+
+sheet.getRange(i, 6).setValue(softHolds.join("\n") || "None");
+
+sheet.getRange(i, 7).setValue(firmBookings.join("\n") || "None");
+
+sheet.getRange(i, 8).setValue(otherBookings.join("\n") || "None");
+
+}
+
+}
