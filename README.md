@@ -38,7 +38,7 @@ Your Google Sheet should have the following structure:
 | Column A | Column B | Column C | Column D | ... |
 |----------|----------|----------|----------|-----|
 | DP NAME | CALENDAR ID | BEST COMMERCIAL REEL | MANTL GENERAL REEL | ... |
-| James Arthurs | calendar-id@group.calendar.google.com | https://bit.ly/... | https://bit.ly/... | ... |
+
 
 - **Column A**: DP Name (required)
 - **Column B**: Google Calendar ID (optional, for availability checking)
